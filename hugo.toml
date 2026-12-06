@@ -1,5 +1,5 @@
 baseURL = 'https://spacetime.dev/'
-languageCode = 'en-gb'
+locale = 'en-gb'
 title = 'spacetime.dev'
 theme = 'spacetime-simple'
 

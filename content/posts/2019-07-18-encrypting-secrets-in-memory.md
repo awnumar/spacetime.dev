@@ -9,7 +9,7 @@ In a [previous post](/memory-security-go) I talked about designing and implement
 But why? Well, there are limitations to the old solution of using guarded heap allocations for everything.
 
 1. A minimum of three memory pages have to be allocated for each value: two guard pages sandwiching $ n \geq 1 $ data pages.
-2. Some systems impose an upper limit on the amount of memory that an individual process is able to prevent from being [swapped](https://en.wikipedia.org/wiki/Paging) out to disk.
+2. Some systems impose an upper limit on the amount of memory that an individual process is able to prevent from being [swapped](wp:Paging) out to disk.
 
 <div class="image">
 <img src="/assets/images/guarded_allocation.png" alt="Memory layout of guarded heap allocation." class="center" />
@@ -20,11 +20,11 @@ So it is worth looking into the use of encryption to protect information. After 
 
 But there is the obvious problem. Where and how do you store the encryption key?
 
-We use a scheme described by [Bruce Schneier](https://en.wikipedia.org/wiki/Bruce_Schneier) in [Cryptography Engineering](https://www.schneier.com/books/cryptography_engineering/). The procedure is sometimes referred to as a [Boojum](/memory-retention-attacks). I will formally define it below for convenience.
+We use a scheme described by [Bruce Schneier](wp) in [Cryptography Engineering](https://www.schneier.com/books/cryptography_engineering/). The procedure is sometimes referred to as a [Boojum](/memory-retention-attacks). I will formally define it below for convenience.
 
-Define $ B = \{i : 0 \leq i \leq 255\} $ to be the set of values that a byte may take. Define $ h : B^n \to B^{32} $ for $ n \in \mathbb{N}_0 $ to be a [cryptographically-secure](https://en.wikipedia.org/wiki/Cryptographic_hash_function) hash function. Define the binary [XOR](https://en.wikipedia.org/wiki/Exclusive_or) operator $ \oplus : B^n \times B^n \to B^n $.
+Define $ B = \{i : 0 \leq i \leq 255\} $ to be the set of values that a byte may take. Define $ h : B^n \to B^{32} $ for $ n \in \mathbb{N}_0 $ to be a [cryptographically-secure](wp:Cryptographic_hash_function) hash function. Define the binary [XOR](wp:Exclusive_or) operator $ \oplus : B^n \times B^n \to B^n $.
 
-Suppose $ k \in B^{32} $ is the key we want to protect and $ R_n \in B^{32} $ is some random bytes sourced from a suitable [CSPRNG](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator). We initialise the two partitions:
+Suppose $ k \in B^{32} $ is the key we want to protect and $ R_n \in B^{32} $ is some random bytes sourced from a suitable [CSPRNG](wp:Cryptographically_secure_pseudorandom_number_generator). We initialise the two partitions:
 
 $$
 \begin{aligned}
@@ -60,7 +60,7 @@ It is clear from this that our iterative overwriting steps do not affect the val
 
 An issue with the Boojum scheme is that it has a relatively high overhead from two guarded allocations using six memory pages in total, and we have to compute and write 64 bytes every $ m $ milliseconds. However we only store a single global key, and the overhead can be tweaked by scaling $ m $ as needed. Its value at the time of writing is 8 milliseconds.
 
-The authors of the Boojum claim that it defends against cold boot attacks, and I would speculate that there is also some defence against [side-channel attacks](https://en.wikipedia.org/wiki/Speculative_execution#Security_vulnerabilities) due to the fact that $ k $ is split across two different locations in memory and each partition is constantly changing. Those attacks usually have an error rate and are relatively slow.
+The authors of the Boojum claim that it defends against cold boot attacks, and I would speculate that there is also some defence against [side-channel attacks](wp:Speculative_execution#Security_vulnerabilities) due to the fact that $ k $ is split across two different locations in memory and each partition is constantly changing. Those attacks usually have an error rate and are relatively slow.
 
 OpenBSD added a somewhat related [mitigation](https://github.com/openbsd/src/commit/707316f931b35ef67f1390b2a00386bdd0863568) to their SSH implementation that stores a 16 KiB (static) "pre-key" that is hashed to derive the final key when it is needed. I investigated incorporating it somehow but [decided against it](https://github.com/awnumar/memguard/issues/88#issuecomment-511366666). Both schemes have a weak point when the key is in "unlocked" form so mimimising this window of opportunity is ideal.
 
