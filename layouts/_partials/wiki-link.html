@@ -1,0 +1,9 @@
+{{- $article := "" -}}
+{{- if or (eq .Destination "wp") (eq .Destination "wikipedia") -}}
+{{- $article = replace .PlainText " " "_" | strings.FirstUpper -}}
+{{- else if hasPrefix .Destination "wikipedia:" -}}
+{{- $article = strings.TrimPrefix "wikipedia:" .Destination -}}
+{{- else -}}
+{{- $article = strings.TrimPrefix "wp:" .Destination -}}
+{{- end -}}
+<a href="{{ printf "https://en.wikipedia.org/wiki/%s" $article | safeURL }}">{{ .Text | safeHTML }}</a>

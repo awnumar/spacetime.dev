@@ -28,7 +28,7 @@ bufarraycpy := *(*[32]byte)(unsafe.Pointer(&buf[0])) // [32]byte (copied to new 
 
 A pointer to the first element of the slice is passed to [unsafe.Pointer](https://golang.org/pkg/unsafe/#Pointer) which is then cast to "pointer to fixed-size 32 byte array". Dereferencing this will return a copy of the data as a _new_ fixed-size byte array.
 
-The [unsafe cat](https://en.wikipedia.org/wiki/Memory_safety) is out of the bag so why not get funky with it? We can make our own slices, with blackjack and hookers:
+The [unsafe cat](wp:Memory_safety) is out of the bag so why not get funky with it? We can make our own slices, with blackjack and hookers:
 
 ```go
 func ByteSlice(ptr *byte, len int, cap int) []byte {

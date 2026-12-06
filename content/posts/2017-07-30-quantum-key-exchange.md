@@ -7,7 +7,7 @@ math: true
 
 The perfect cryptographic primitive---does it exist?
 
-You've probably heard of the [one-time pad](https://en.wikipedia.org/wiki/One-time_pad): a cipher infamous for its drawbacks almost as much as for its absolute perfection. It is an example of an [information-theoretic secure](https://en.wikipedia.org/wiki/Information-theoretic_security) cipher---one that is mathematically proven to be unbreakable even in the face of infinite computing power.
+You've probably heard of the [one-time pad](wp): a cipher infamous for its drawbacks almost as much as for its absolute perfection. It is an example of an [information-theoretic secure](wp:Information-theoretic_security) cipher---one that is mathematically proven to be unbreakable even in the face of infinite computing power.
 
 So why don't we use it? Well, the drawbacks of the scheme are in the key-exchange. The OTP requires a truly random key that is as long as the plain-text and that can only be used once. So if you want the benefits that it provides, you're pretty much resigned to meeting up in person and exchanging an SSD full of random bytes every so often.
 
@@ -17,7 +17,7 @@ But it is necessary, right? I mean, if you use conventional key-exchange using R
 
 Well, there is: quantum key-distribution.
 
-I'm not just talking perfect as in infinite computing power cannot touch it, I'm talking so perfect that no one can even attempt to _intercept_ the transmission without being detected. This is guaranteed by the [no-cloning theorem](https://en.wikipedia.org/wiki/No-cloning_theorem), so if this turns out to be wrong, we would have to reconsider our most fundamental beliefs about the nature of the universe---not to mention that it would fly in the face of the most precise and accurate experimental tests in all of science.
+I'm not just talking perfect as in infinite computing power cannot touch it, I'm talking so perfect that no one can even attempt to _intercept_ the transmission without being detected. This is guaranteed by the [no-cloning theorem](wp), so if this turns out to be wrong, we would have to reconsider our most fundamental beliefs about the nature of the universe---not to mention that it would fly in the face of the most precise and accurate experimental tests in all of science.
 
 Consider two people---Alice and Bob---attempting to communicate securely, and a third person---Eve---attempting to intercept their communications. They have access to two _insecure_ channels: a conventional one for bits, and a quantum one for qubits.
 
@@ -45,9 +45,9 @@ After Alice has sent all of her data, Bob publicly informs Alice of his choices 
 
 Now all they need to do is check if Eve attempted to eavesdrop on the key-exchange. They take a random subset of bits from the exchanged data and compare them over the conventional channel. If this subset matches, they know---with a high degree of confidence---that their exchange is secure. Otherwise, they discard the data and start again.
 
-This setup is provably secure against passive eavesdropping, but what about an active [man-in-the-middle attack](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)? Say Eve is able to modify the data sent on each communication channel. On the quantum channel this isn't a problem---Eve cannot perform an MITM attack without being detected---but on the conventional channel we have to think about some kind of authentication.
+This setup is provably secure against passive eavesdropping, but what about an active [man-in-the-middle attack](wp)? Say Eve is able to modify the data sent on each communication channel. On the quantum channel this isn't a problem---Eve cannot perform an MITM attack without being detected---but on the conventional channel we have to think about some kind of authentication.
 
-Luckily, there exists an authentication scheme that provides unconditionally-secure authentication---similar to the OTP. It was invented in the late 70's by J. Lawrence Carter and Mark N. Wegman, and so is commonly referred to as [Wegman-Carter authentication](https://www.lysator.liu.se/~jc/mthesis/5_Unconditionally_secure_au.html). Without getting into the specific details---this post is meant to be about quantum key-exchange---it allows us to turn a pre-shared secret into a [message authentication code](https://en.wikipedia.org/wiki/Message_authentication_code) that we can include with our messages.
+Luckily, there exists an authentication scheme that provides unconditionally-secure authentication---similar to the OTP. It was invented in the late 70's by J. Lawrence Carter and Mark N. Wegman, and so is commonly referred to as [Wegman-Carter authentication](https://www.lysator.liu.se/~jc/mthesis/5_Unconditionally_secure_au.html). Without getting into the specific details---this post is meant to be about quantum key-exchange---it allows us to turn a pre-shared secret into a [message authentication code](wp) that we can include with our messages.
 
 So, to authenticate the conventional channel, on the first exchange Alice and Bob simply agree on a small, cryptographically-secure key in advance. They use this key for Wegman-Carter authentication and save a subset of the exchanged bits for use as the key in the next exchange. This way, both active and passive attacks by Eve are impossible without detection, and the OTP is back in the game.
 
