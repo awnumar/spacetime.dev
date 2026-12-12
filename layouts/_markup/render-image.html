@@ -1,0 +1,10 @@
+{{- if .IsBlock -}}
+<figure class="image">
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Attributes.width }} width="{{ . }}"{{ end }} class="center" loading="lazy" decoding="async">
+{{- with .Title }}
+<figcaption>{{ . | $.Page.RenderString }}</figcaption>
+{{- end }}
+</figure>
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

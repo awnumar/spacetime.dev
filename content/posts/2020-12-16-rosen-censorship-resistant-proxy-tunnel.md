@@ -8,10 +8,8 @@ Many governments and other well-resourced actors around the world implement some
 
 Suppose there is some adversary, Eve, that wants to prevent users from accessing some content. There are many ways of implementing such censorship but they broadly fall into one of two categories: **endpoint-based** or **flow-fingerprinting** attacks.
 
-<div class="image">
-<img src="/assets/images/rosen-isp-model.png" alt="A user attempting to access censored material through an adversarial Internet service provider." class="center" width="60%" />
-<center><p>A user attempting to access censored material through an adversarial Internet service provider.</p></center>
-</div>
+![A user attempting to access censored material through an adversarial Internet service provider.](/assets/images/rosen-isp-model.png "A user attempting to access censored material through an adversarial Internet service provider.")
+{width="60%"}
 
 Eve could maintain a list of banned services and refuse to serve any network request she receives if it is on this list. Here Eve is deciding based on the _destination_ of the request: this is endpoint-based censorship. In response a user, Alice, could use a [VPN](wp:Virtual_private_network) or [TOR](wp:Tor_(anonymity_network)) to disguise the destination so that from Eve's perspective, the destination will appear to be the VPN server or the TOR entry node instead of the censored service.
 
@@ -19,10 +17,8 @@ This is a working solution in many places, but Eve is not beaten. In response sh
 
 Eve could actively probe the servers that Alice connects to in order to find out if they are TOR entry nodes, for example, but apart from this she has stretched endpoint-based censorship to its limits. An alternative is to censor a connection based on characteristics of the network flow instead of its destination: this is flow-fingerprinting. This is usually accomplished using some kind of [deep packet inspection](wp) engine that can detect and group traffic into protocols and applications. With this capability Eve can block any traffic that is detected as a proxy regardless of whether any particular server is known.
 
-<div class="image">
-<img src="/assets/images/rosen-dpi-layout.png" alt="An adversary using a deep packet inspection engine to decide whether to censor traffic." class="center" width="60%" />
-<center><p>An adversary using a deep packet inspection engine to decide whether to censor traffic.</p></center>
-</div>
+![An adversary using a deep packet inspection engine to decide whether to censor traffic.](/assets/images/rosen-dpi-layout.png "An adversary using a deep packet inspection engine to decide whether to censor traffic.")
+{width="60%"}
 
 To bypass this technique, Alice must disguise the fingerprint of her traffic so that a DPI engine does not classify it as a blocked protocol or application. There are a few approaches to this:
 
@@ -50,10 +46,8 @@ This brings us to [Rosen](https://github.com/awnumar/rosen), a modular, tunnelli
 4. **Compatibility**. It should be possible to route most application traffic through the proxy. This is why a SOCKS interface was chosen, but TUN support is also a goal.
 4. **Usability**. It should be easy to use.
 
-<div class="image">
-<img src="/assets/images/rosen-high-level.png" alt="High-level overview of Rosen's architecture." class="center" width="75%" />
-<center><p>High-level overview of Rosen's architecture.</p></center>
-</div>
+![High-level overview of Rosen's architecture.](/assets/images/rosen-high-level.png "High-level overview of Rosen's architecture.")
+{width="75%"}
 
 HTTPS was chosen as the first cover protocol to be implemented as it provides confidentiality, authenticity, and integrity; and it is ubiquitous on the Internet making it infeasible for an adversary to block. The implementation is provided by the Go standard library and most configuration options are set to their defaults so that it blends in with other applications. ~~There is a option to disable TLS 1.3 as it [could be blocked by some nation-state firewalls](https://www.theregister.com/2020/08/11/china_blocking_tls_1_3_esni/)~~ I was informed that [censors are blocking ESNI specifically](https://mailarchive.ietf.org/arch/msg/tls/Dae-cukKMqfzmTT4Ksh1Bzlx7ws/). The server will automatically provision a TLS certificate from LetsEncrypt and the client pins [LetsEncrypt's root](https://letsencrypt.org/certificates/) by default.
 

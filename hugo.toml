@@ -15,6 +15,11 @@ theme = 'spacetime-simple'
     block = [['$$', '$$']]
     inline = [['$', '$']]
 
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true
+
 [markup.goldmark.renderer]
   unsafe = true
 

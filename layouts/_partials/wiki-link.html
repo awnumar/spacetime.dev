@@ -1,6 +1,10 @@
 {{- $article := "" -}}
 {{- if or (eq .Destination "wp") (eq .Destination "wikipedia") -}}
 {{- $article = replace .PlainText " " "_" | strings.FirstUpper -}}
+{{- else if hasPrefix .Destination "wp#" -}}
+{{- $article = printf "%s#%s" (replace .PlainText " " "_" | strings.FirstUpper) (strings.TrimPrefix "wp#" .Destination) -}}
+{{- else if hasPrefix .Destination "wikipedia#" -}}
+{{- $article = printf "%s#%s" (replace .PlainText " " "_" | strings.FirstUpper) (strings.TrimPrefix "wikipedia#" .Destination) -}}
 {{- else if hasPrefix .Destination "wikipedia:" -}}
 {{- $article = strings.TrimPrefix "wikipedia:" .Destination -}}
 {{- else -}}

@@ -1,4 +1,4 @@
-{{- if or (eq .Destination "wp") (eq .Destination "wikipedia") (hasPrefix .Destination "wp:") (hasPrefix .Destination "wikipedia:") -}}
+{{- if or (eq .Destination "wp") (eq .Destination "wikipedia") (hasPrefix .Destination "wp:") (hasPrefix .Destination "wikipedia:") (hasPrefix .Destination "wp#") (hasPrefix .Destination "wikipedia#") -}}
 {{ partial "wiki-link.html" . }}
 {{- else -}}
 <a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

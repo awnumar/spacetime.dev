@@ -11,14 +11,16 @@
     </div>
 </header>
 
+<div class="content">
 {{ .Content }}
+</div>
 
 <div class="nav-bottom">
     <a href="/">home</a> : : <a href="/index.xml">subscribe with rss/atom</a>
 </div>
 
 {{- $current := .Permalink -}}
-<ul>
+<ul class="plain">
 {{- range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
   {{- if ne .Permalink $current }}
 <li>{{ .Date.Format "2006-01-02" }} : : <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>

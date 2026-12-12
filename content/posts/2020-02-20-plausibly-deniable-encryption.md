@@ -6,10 +6,7 @@ math: true
 
 It is safe to assume that in any useful [cryptosystem](wp) $ C_k $ there exists at least one person with access to the key $ k $. An adversary with sufficient leverage can bypass the computational cost of a conventional attack by exerting their influence on this person.
 
-<div class="image">
-<img src="/assets/images/xkcd-security.png" alt="xkcd security" class="center" />
-<center><p><a href="https://xkcd.com/538/">xkcd - security</a></p></center>
-</div>
+![xkcd security](/assets/images/xkcd-security.png "xkcd - [security](https://xkcd.com/538/)")
 
 The technique is sometimes referred to as [rubber-hose cryptanalysis](wp) and it gives the adversary some serious creative freedom. The security properties of the cryptosystem now rely not on the assumed difficulty of mathematical [trapdoor functions](wp:Trapdoor_function) but on some person's tolerance to physical or psychological violence. A thief knows that pointing a gun will unlock a safe much faster than using a drill. An adversarial government will similarly seek information using torture and imprisonment rather than computational power.
 
@@ -23,6 +20,7 @@ Say Alice has a cryptosystem $ C_k $ whose security properties rely on the secre
 
 Suppose Mallory is the adversary who wants $ k $ and suppose Alice makes a claim $ X $ in order to avoid revealing $ k $. Defining success can be tricky as Mallory can ultimately decide not to believe any claim that Alice makes. However we will simply say Mallory wins if she can show $ \neg X $ and therefore assert that Alice has access to $ k $ and is able to provide it. So for Alice to win, $ X $ must be unfalsifiable and hence a _plausible_ defence.
 
+> [!CONTEXT]
 > As a side note, if Alice knows and can demonstrate $ \neg X $ whereas Mallory cannot, then clearly she is missing some necessary information. [Kerckhoffs's principle](wp:Kerckhoffs%27s_principle) says that the security of a cryptosystem $ C_k $ should rely solely on the secrecy of the key $ k $, so in general we want proving $ \neg X $ to require knowing $ k $.
 
 We will ignore weaknesses related to [operational security](wp:Operations_security) or [implementation](wp:Vulnerability_(computing)). For example if Mallory hears Alice admit to Bob that she is lying or if she finds a fragment of plaintext in memory then Alice has lost. However these situations are difficult to cryptographically protect against and so we assume security in this regard.
@@ -33,20 +31,15 @@ Asserting the non-existence (2) of the ciphertext is equivalent to claiming that
 
 [TrueCrypt](wp:TrueCrypt#Plausible_deniability) and [VeraCrypt](wp:VeraCrypt#Plausible_deniability) allow the creation of [hidden volumes](https://www.veracrypt.fr/en/Hidden%20Volume.html) and [hidden operating systems](https://www.veracrypt.fr/en/VeraCrypt%20Hidden%20Operating%20System.html). The idea is that an ordinary encrypted volume will have unused regions of the disk filled with random data, and so a hidden volume can be placed there without revealing its existence.
 
-<div class="image">
-<img src="/assets/images/hidden_volume_layout.png" alt="hidden volume layout" class="center" />
-<center><p>On-disk layout of an encrypted VeraCrypt volume.</p></center>
-</div>
+![hidden volume layout](/assets/images/hidden_volume_layout.png "On-disk layout of an encrypted VeraCrypt volume.")
 
 Suppose we have a boot drive with a standard volume protected by the key $ k_1 $ and a hidden volume protected by the key $ k_2 $. The existence of the unencrypted boot-loader reveals the fact that the standard volume exists and so Mallory can confidently demand its key. Alice may safely provide Mallory with $ k_1 $ thereby revealing the innocuous contents of the standard volume. However when Alice enters $ k_2 $, the boot-loader fails to unlock the standard region so instead it tries to decrypt at the offset where the hidden volume's header would reside. If the hidden volume exists and if the provided key is correct, this operation is successful and the boot-loader proceeds to boot the hidden operating system.
 
 This is an example of providing a decoy decryption (3) but you may notice that Alice also had to claim that the remaining "unused" space on the drive is random noise (2) and not valid ciphertext. The necessity of a secondary claim is not a special case but a general property of systems that try to provide deniability in this way.
 
-<div class="image">
 <center><p><em>It's possible to distinguish ciphertext from data from this randomness source.</em></p></center>
-<img src="/assets/images/xkcd-random-number.png" alt="xkcd random number" class="center" />
-<center><p><a href="https://xkcd.com/221/">xkcd - random number</a></p></center>
-</div>
+
+![xkcd random number](/assets/images/xkcd-random-number.png "xkcd - [random number](https://xkcd.com/221/)")
 
 Providing a plausible reason for the existence of leftover data can be tricky. VeraCrypt relies on the fact that drives are often [wiped with random data](https://wiki.archlinux.org/index.php/Disk_encryption#Preparing_the_disk) before being used as encrypted volumes. In other situations we may have to be sneakier.
 
@@ -56,6 +49,7 @@ This strategy does have some practical limitations. If the volume hosts an opera
 
 Imagine a huge library where every book is full of gibberish. There is a librarian who will help you store and retrieve your data within the library. You give her a bunch of data and a master key. She uses the master key to derive an encryption key and a random location oracle. The data is then split into book-sized pieces, each of which is encrypted with the derived key. Finally each encrypted book is stored at a location provided by the oracle.
 
+> [!CONTEXT]
 > More formally, assume "library" means key-value store. Consider a [key-derivation function](wp:Key_derivation_function) $ \Phi : K \to K \times K $ and a keyed [cryptographic hash function](wp) $ H : K \times \mathbb{N} \to K $, where $ K $ is the key space. We also define an encryption function $ E : K \times M \to C $ and the corresponding decryption function $ D : K \times C \to M $, where $ M $ and $ C $ are the message space and ciphertext space, respectively.
 > 
 > Alice provides a key $ k $ which Faythe uses to derive the sub-keys $ a, b = \Phi(k) $. Alice then provides some data $ p $ which is split into chunks $ p_1, p_2, \ldots, p_n $, where every $ p_i $ is padded to the same length. Finally, Faythe stores the entries $ \{ H_a(i) : E_b(p_i) \} $ in the key-value store.
@@ -88,5 +82,6 @@ There are some drawbacks of this scheme. There is an overhead in storing data in
 
 However we now have something that lets you have an arbitrary number of independent "folders" stored amongst numerous indistinguishable packets, with an adversary being unable to infer any information other than the maximum size of the stored data. This is a powerful property but it should be considered as part of the whole picture including your threat model and usability requirements.
 
+> [!NOTE]
 > There is an experimental client implementing the spirit of this protocol [here](https://github.com/awnumar/gravity). As of the time of writing, _it is not ready for serious use_. However there are some exciting ideas I have for making this into a production ready and usable client in the (hopefully) near future.
 
