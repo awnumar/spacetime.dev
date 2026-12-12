@@ -33,10 +33,7 @@ The remaining page, the one sandwiched between the guard pages, needs to be prot
 
 The last thing is the canary: a random value placed just before the data. If it ever changes, we know that something went wrong---probably a buffer underflow. When the program first ran, we generated a global value for the canary, so we just set the canary bytes to that, and the container is pretty much ready for use.
 
-<div class="image">
-<img src="/assets/images/memguard_memory_layout.png" alt="container_memory_layout" class="center" />
-<center><p>The current state of our three pages.</p></center>
-</div>
+![container_memory_layout](/assets/images/memguard_memory_layout.png "The current state of our three pages.")
 
 We can also instruct the kernel to disallow writes to the data pages so that any attempts to modify the contents of the container will trigger a SIGSEGV access violation and the process will panic.
 
@@ -44,4 +41,5 @@ This project is under active development and so there may be new features and br
 
 Note that while we can try to do the best we can we will only ever be lowering the likelihood of sensitive data being exposed, not eliminating the possibility altogether.
 
-> update: a later version of this software introduces [in-memory encryption](/encrypting-secrets-in-memory) of secrets
+> [!NOTE] Update
+> A later version of this software introduces [in-memory encryption](/encrypting-secrets-in-memory) of secrets.

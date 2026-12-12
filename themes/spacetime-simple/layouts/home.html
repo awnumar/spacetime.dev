@@ -3,7 +3,7 @@
 
 <h2>software</h2>
 
-<ul>
+<ul class="plain">
 {{ range hugo.Data.software }}
 <li><a href="{{ .url }}">{{ .name }}</a> : : {{ .description }}</li>
 {{ end }}
@@ -20,10 +20,10 @@
 <h2>theses</h2>
 
 {{ range hugo.Data.theses }}
-<blockquote>
+<article class="thesis">
 <p><strong>{{ .title }}</strong> [<a href="{{ .url }}">pdf</a>]</p>
 <p>{{ .abstract }}</p>
-</blockquote>
+</article>
 {{ end }}
 
 {{ end }}
